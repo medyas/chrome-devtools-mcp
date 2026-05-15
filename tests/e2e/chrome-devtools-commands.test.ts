@@ -123,4 +123,16 @@ describe('chrome-devtools', () => {
       'restart command suggestion is miss: ' + result.stdout,
     );
   });
+
+  it('fails to invoke inspect_element when experimentalVision is disabled (default)', async () => {
+    await runCli(['start'], sessionId);
+    const result = await runCli(['inspect_element', 'some-uid'], sessionId);
+    assert.strictEqual(result.status, 0);
+    assert(
+      result.stdout.includes(
+        'Tool inspect_element requires experimental feature --experimentalVision and is currently disabled',
+      ),
+      'error message is unexpected: ' + result.stdout,
+    );
+  });
 });

@@ -142,6 +142,8 @@ describe('e2e', () => {
         assert.ok(clickAt);
         const getElementAt = tools.find(t => t.name === 'get_element_at');
         assert.ok(getElementAt);
+        const inspectElement = tools.find(t => t.name === 'inspect_element');
+        assert.ok(inspectElement);
       },
       ['--experimental-vision'],
     );

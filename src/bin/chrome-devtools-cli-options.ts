@@ -421,6 +421,45 @@ export const commands: Commands = {
       },
     },
   },
+  inspect_element: {
+    description:
+      "Returns a structured descriptor (tag, id, class, attributes, bbox, role, children, computed CSS selector, and optionally outerHTML / matched CSS rules / computed style) for the element identified by uid. Companion to get_element_at and take_snapshot: feed it a uid from either, get a DevTools-style readout. Output modes: 'auto'/'schema' (compact markdown), 'raw' (includes fenced outerHTML, truncated at 50KB with temp-file fallback), 'selector-only' (single line CSS selector). CSS modes: 'matched' (author rules from cascade via CDP), 'computed-visual' (curated subset of ~30 visually relevant properties), 'computed-full' (every computed property — requires filePath to persist). Pass filePath to persist the full descriptor as JSON. (requires flag: --experimentalVision=true)",
+    category: 'Debugging',
+    args: {
+      uid: {
+        name: 'uid',
+        type: 'string',
+        description:
+          'The uid of an element on the page from the page content snapshot or returned by get_element_at.',
+        required: true,
+      },
+      mode: {
+        name: 'mode',
+        type: 'string',
+        description:
+          'Output detail level. auto/schema = compact markdown descriptor. raw = include the full outerHTML in a fenced block (truncated at 50KB, with the full body saved to a temp file). selector-only = a single CSS selector line.',
+        required: false,
+        default: 'auto',
+        enum: ['auto', 'schema', 'raw', 'selector-only'],
+      },
+      css: {
+        name: 'css',
+        type: 'string',
+        description:
+          'CSS data to include. matched = author rules from cascade (uses CDP). computed-visual = ~30 visually relevant computed properties. computed-full = every computed property (saved to file when large).',
+        required: false,
+        default: 'none',
+        enum: ['none', 'matched', 'computed-visual', 'computed-full'],
+      },
+      filePath: {
+        name: 'filePath',
+        type: 'string',
+        description:
+          'If set, writes the full descriptor (raw outerHTML + full computed CSS + matched rules) to this path as JSON and returns a summary in the response.',
+        required: false,
+      },
+    },
+  },
   install_extension: {
     description:
       'Installs a Chrome extension from the given path. (requires flag: --categoryExtensions=true)',

@@ -10,6 +10,7 @@ import * as consoleTools from './console.js';
 import * as emulationTools from './emulation.js';
 import * as extensionTools from './extensions.js';
 import * as inputTools from './input.js';
+import * as inspectTools from './inspect.js';
 import * as lighthouseTools from './lighthouse.js';
 import * as memoryTools from './memory.js';
 import * as networkTools from './network.js';
@@ -32,6 +33,7 @@ export const createTools = (args: ParsedArguments) => {
         ...Object.values(emulationTools),
         ...Object.values(extensionTools),
         ...Object.values(inputTools),
+        ...Object.values(inspectTools),
         ...Object.values(lighthouseTools),
         ...Object.values(memoryTools),
         ...Object.values(networkTools),

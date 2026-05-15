@@ -31,13 +31,14 @@
 - **[Network](#network)** (2 tools)
   - [`get_network_request`](#get_network_request)
   - [`list_network_requests`](#list_network_requests)
-- **[Debugging](#debugging)** (8 tools)
+- **[Debugging](#debugging)** (9 tools)
   - [`evaluate_script`](#evaluate_script)
   - [`get_console_message`](#get_console_message)
   - [`lighthouse_audit`](#lighthouse_audit)
   - [`list_console_messages`](#list_console_messages)
   - [`take_screenshot`](#take_screenshot)
   - [`take_snapshot`](#take_snapshot)
+  - [`inspect_element`](#inspect_element)
   - [`screencast_start`](#screencast_start)
   - [`screencast_stop`](#screencast_stop)
 - **[Memory](#memory)** (4 tools)
@@ -430,6 +431,19 @@ in the DevTools Elements panel (if any).
 
 - **filePath** (string) _(optional)_: The absolute path, or a path relative to the current working directory, to save the snapshot to instead of attaching it to the response.
 - **verbose** (boolean) _(optional)_: Whether to include all possible information available in the full a11y tree. Default is false.
+
+---
+
+### `inspect_element`
+
+**Description:** Returns a structured descriptor (tag, id, class, attributes, bbox, role, children, computed CSS selector, and optionally outerHTML / matched CSS rules / computed style) for the element identified by uid. Companion to [`get_element_at`](#get_element_at) and [`take_snapshot`](#take_snapshot): feed it a uid from either, get a DevTools-style readout. Output modes: 'auto'/'schema' (compact markdown), 'raw' (includes fenced outerHTML, truncated at 50KB with temp-file fallback), 'selector-only' (single line CSS selector). CSS modes: 'matched' (author rules from cascade via CDP), 'computed-visual' (curated subset of ~30 visually relevant properties), 'computed-full' (every computed property — requires filePath to persist). Pass filePath to persist the full descriptor as JSON. (requires flag: --experimentalVision=true)
+
+**Parameters:**
+
+- **uid** (string) **(required)**: The uid of an element on the page from the page content snapshot or returned by [`get_element_at`](#get_element_at).
+- **css** (enum: "none", "matched", "computed-visual", "computed-full") _(optional)_: CSS data to include. matched = author rules from cascade (uses CDP). computed-visual = ~30 visually relevant computed properties. computed-full = every computed property (saved to file when large).
+- **filePath** (string) _(optional)_: If set, writes the full descriptor (raw outerHTML + full computed CSS + matched rules) to this path as JSON and returns a summary in the response.
+- **mode** (enum: "auto", "schema", "raw", "selector-only") _(optional)_: Output detail level. auto/schema = compact markdown descriptor. raw = include the full outerHTML in a fenced block (truncated at 50KB, with the full body saved to a temp file). selector-only = a single CSS selector line.
 
 ---
 
